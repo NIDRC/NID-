@@ -439,13 +439,15 @@
   /* 收據固定用精簡版：瀏覽器上下列收起來、畫面變高也一樣大，一個畫面截得完 */
   .modal-bg { padding: 10px; align-items: flex-start; }
   .modal { margin: auto; padding: 14px 16px 12px; }
-  .receipt-status { font-size: 14px; }
+  .receipt-status { margin-bottom: 12px; font-size: 14px; }
   .modal h3 { margin: 6px 0 10px; font-size: 21px; }
   .receipt { padding: 8px 14px 4px; }
   .receipt .order-no { margin-bottom: 4px; font-size: 28px; }
   .receipt-rows > div { padding: 4px 0; font-size: 14px; }
   .receipt-rows .rc-total dd { font-size: 21px; }
   .receipt-mail { margin: 10px 0 0; color: var(--fog); font-size: 13px; text-align: center; }
+  .receipt-notice { margin: 10px 0 0; padding: 10px 12px; border: 1px solid var(--asphalt-2); border-left: 3px solid var(--bib); border-radius: 12px; background: var(--carbon-2); color: var(--body); font-size: 13px; line-height: 1.6; text-align: left; }
+  .receipt-notice b { color: var(--chalk); }
   .receipt-steps { margin-top: 8px; }
   .receipt-steps li { padding: 2px 0; font-size: 13px; line-height: 1.5; }
   .receipt-actions { margin-top: 10px; }
@@ -692,9 +694,8 @@
 </div>
 
 <div class="modal-bg" id="modalBg">
-  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="receiptTitle">
-    <div class="receipt-status">✓ 訂單已送出</div>
-    <h3 id="receiptTitle">請截圖這個畫面</h3>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="receiptStatus">
+    <div class="receipt-status" id="receiptStatus">✓ 訂單已送出</div>
     <div class="receipt">
       <div class="receipt-label">訂單編號</div>
       <div class="order-no" id="orderNo">#NID-000000</div>
@@ -708,12 +709,9 @@
       </dl>
     </div>
     <p class="receipt-mail">📬 訂單明細已寄到您的信箱</p>
-    <ol class="receipt-steps">
-      <li><span><b>截圖</b>這個畫面（手機：電源鍵＋音量鍵一起按）。</span></li>
-      <li><span>把截圖<b>傳給 NID 官方 LINE 小編</b>，方便對帳：按下面的按鈕打開官方 LINE。</span></li>
-    </ol>
+    <div class="receipt-notice">若<b>會計對帳完畢</b>，您會收到「<b>對帳完成通知信</b>」，請留意信箱。</div>
     <div class="receipt-actions">
-      <a class="line-btn" href="https://page.line.me/eei8717i" target="_blank" rel="noopener">傳給官方 LINE 小編</a>
+      <a class="line-btn" href="https://page.line.me/eei8717i" target="_blank" rel="noopener">聯絡官方 LINE 小編</a>
       <button class="continue-btn" id="continueBtn" type="button"><span class="continue-icon" aria-hidden="true">🛒</span> 我還想再買其他商品</button>
     </div>
     <p class="modal-foot-note">訂單明細也已寄到你的 Email。送出後就不能修改，需要更改請洽 LINE。</p>
